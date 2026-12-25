@@ -1,6 +1,5 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { langs, pages, t } from './src/content.mjs';
-import { city, crate, feast, tray, wave } from './src/art.mjs';
 
 const here = (p) => new URL(p, import.meta.url);
 const cfg = JSON.parse(readFileSync(here('config.json'), 'utf8'));
@@ -15,28 +14,29 @@ function page(l, p) {
   const d = { index: c.home, 'restauration-collective': c.coll, traiteur: c.trait, qualite: c.qual, contact: c.cont }[p];
   const title = p === 'index' ? `RESTAMUDA | ${c.tagline}` : `${c.nav[i]} | RESTAMUDA`;
   const waLink = `https://wa.me/${wa}?text=${encodeURIComponent(c.cont.hello)}`;
-  const rows = (items) => `<ul class="rows">${items.map(([h, x]) => `<li><div class="r"><h3>${esc(h)}</h3><p>${esc(x)}</p></div></li>`).join('')}</ul>`;
-  const steps = `<section class="s"><div class="in"><h2>${esc(c.home.stepsH)}</h2><ol class="steps">${c.steps.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join('')}</ol></div></section>`;
+  const img = (n, w, h, cls = '', eager = false) => `<img class="${cls}" src="${up}assets/${n}.webp"${n === 'hero' ? ` srcset="${up}assets/hero-s.webp 900w, ${up}assets/hero.webp 2000w" sizes="100vw"` : ''} width="${w}" height="${h}" alt=""${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  const grid = (items) => `<ul class="grid">${items.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join('')}</ul>`;
+  const steps = `<section class="s steps"><div class="in"><h2>${esc(c.home.stepsH)}</h2><ol>${c.steps.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join('')}</ol></div></section>`;
   const cta = `<section class="cta"><div class="in"><div><h2>${esc(c.home.ctaH)}</h2><p>${esc(c.home.ctaP)}</p></div><div class="btns"><a class="btn" href="contact.html${p === 'traiteur' ? '#event' : ''}">${esc(c.quote)}</a><a class="btn line" href="${waLink}">${esc(c.wa)}</a></div></div></section>`;
-  const hero = (art, cls, buttons) => `<section class="hero ${cls}"><div class="in"><div><h1>${esc(d.h1)}</h1><p class="lead">${esc(d.lead)}</p>${buttons}</div><div class="art">${art}</div></div>${wave}</section>`;
-  const one = (hash = '') => `<div class="btns"><a class="btn" href="contact.html${hash}">${esc(c.quote)}</a></div>`;
-  const ask = (left, right) => `<section class="ask s"><div class="in two"><div><h2>${esc(d.askH)}</h2>${left}</div><div>${right}</div></div></section>`;
+  const split = (pic, h, x, items, link, flip = '') => `<section class="s split ${flip}"><div class="in"><div class="pic">${img(pic, 1400, 1026)}</div><div class="txt"><h2>${esc(h)}</h2>${x ? `<p class="intro">${esc(x)}</p>` : ''}${grid(items)}${link ? `<a class="btn navy" href="${link}">${esc(c.home.all)}</a>` : ''}</div></div></section>`;
+  const head = (pic, hash = '') => `<section class="head"><div class="in"><div class="t"><h1>${esc(d.h1)}</h1><p>${esc(d.lead)}</p><a class="btn" href="contact.html${hash}">${esc(c.quote)}</a></div></div><div class="pic">${img(pic, 1400, 1026, '', true)}</div></section>`;
+  const ask = (left, right) => `<section class="ask s"><div class="in"><div><h2>${esc(d.askH)}</h2>${left}</div><div>${right}</div></div></section>`;
   const askList = () => ask('', `<ul>${d.ask.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`);
-  const list = () => `<section class="s"><div class="in two"><div><h2>${esc(d.h2)}</h2></div>${rows(d.items)}</div></section>`;
 
   const main = {
-    index: () => hero(city, 'home', `<div class="btns"><a class="btn" href="contact.html">${esc(c.quote)}</a><a class="btn line" href="${waLink}">${esc(c.wa)}</a></div>`)
-      + `<div class="in"><div class="doors">${d.doors.map(([h, x], n) => `<a class="door" href="${pages[n + 1]}.html"><div class="pic">${n ? feast : tray}</div><div class="txt"><h2>${esc(h)}</h2><p>${esc(x)}</p><span class="go">${esc(c.nav[n + 1])}</span></div></a>`).join('')}</div></div>`
-      + `<section class="s"><div class="in"><div class="mid"><h2>${esc(d.whoH)}</h2><p>${esc(d.whoP)}</p></div><ul class="six">${[...c.coll.items.slice(0, 3), ...c.trait.items.slice(0, 3)].map(([h, x], n) => `<li><a href="${pages[n < 3 ? 1 : 2]}.html"><h3>${esc(h)}</h3><p>${esc(x)}</p></a></li>`).join('')}</ul></div></section>`
-      + `<section class="local"><div class="in"><div class="t"><h2>${esc(d.localH)}</h2><p>${esc(d.localP)}</p><div class="btns"><a class="btn line" href="qualite.html">${esc(d.localA)}</a></div></div><div class="art">${crate}</div></div></section>`
+    index: () => `<section class="hero">${img('hero', 2000, 1100, '', true)}<div class="in"><h1>${esc(d.h1)}</h1><p>${esc(d.lead)}</p><div class="btns"><a class="btn" href="contact.html">${esc(c.quote)}</a><a class="btn line" href="${waLink}">${esc(c.wa)}</a></div></div></section>`
+      + `<div class="in"><div class="panel">${d.doors.map(([h, x], n) => `<a href="${pages[n + 1]}.html"><h2>${esc(h)}</h2><p>${esc(x)}</p><span class="go">${esc(c.nav[n + 1])}</span></a>`).join('')}</div></div>`
+      + split('canteen', d.whoH, d.whoP, c.coll.items, 'restauration-collective.html')
+      + split('buffet', d.eventH, d.eventP, c.trait.items, 'traiteur.html', 'flip')
+      + `<section class="local"><div class="pic">${img('market', 1400, 963)}</div><div class="in"><div class="t"><h2>${esc(d.localH)}</h2><p>${esc(d.localP)}</p><a class="btn line" href="qualite.html">${esc(d.localA)}</a></div></div></section>`
       + steps + cta,
-    'restauration-collective': () => hero(tray, 'page', one()) + list() + askList() + steps + cta,
-    traiteur: () => hero(feast, 'page traiteur', one('#event')) + list() + askList() + steps + cta,
-    qualite: () => hero(crate, 'page qualite', one()) + list() + ask(`<p>${esc(d.askP)}</p>`, `<div class="btns" style="margin:0"><a class="btn" href="${waLink}">${esc(c.wa)}</a><a class="btn line" href="mailto:${cfg.email}">${cfg.email}</a></div>`) + cta,
+    'restauration-collective': () => head('canteen') + split('tagine', d.h2, '', d.items) + askList() + steps + cta,
+    traiteur: () => head('table', '#event') + split('buffet', d.h2, '', d.items) + askList() + steps + cta,
+    qualite: () => head('prep') + split('market', d.h2, '', d.items) + ask(`<p>${esc(d.askP)}</p>`, `<div class="btns"><a class="btn" href="${waLink}">${esc(c.wa)}</a><a class="btn line" href="mailto:${cfg.email}">${cfg.email}</a></div>`) + cta,
     contact: () => {
       const f = (id, label, input, cls = '') => `<div class="${cls}"><label for="${id}">${esc(label)}</label>${input.replace('>', ` id="${id}" name="${id}" data-label="${esc(label)}">`)}</div>`;
       const dl = [['WhatsApp', wa ? `<a href="${waLink}"><bdi dir="ltr">+${wa}</bdi></a>` : esc(c.soon)], [c.cont.email, `<a href="mailto:${cfg.email}">${cfg.email}</a>`], [c.cont.addr, esc(cfg.address || c.city)], ...(cfg.hours ? [[c.cont.hours, esc(cfg.hours)]] : []), [c.cont.zone, esc(c.area)]];
-      return `<div class="in contact"><div><h1 style="color:var(--navy)">${esc(d.h1)}</h1><p style="margin:18px 0 34px">${esc(d.lead)}</p>
+      return `<div class="in contact"><div><h1>${esc(d.h1)}</h1><p class="intro">${esc(d.lead)}</p>
 <form class="form" id="quote" data-wa="${wa}" data-mail="${cfg.email}" data-hello="${esc(d.hello)}" data-services="${esc(JSON.stringify([c.coll.items.map((x) => x[0]), c.trait.items.map((x) => x[0])]))}">
 <fieldset class="w"><legend>${esc(d.kind)}</legend><div class="seg">${d.kinds.map((k, n) => `<label><input type="radio" name="kind" value="${n}"${n ? '' : ' checked'}><span>${esc(k)}</span></label>`).join('')}</div></fieldset>
 ${f('service', d.service, `<select required><option value="">${esc(d.choose)}</option></select>`, 'w')}
@@ -78,7 +78,7 @@ ${draft ? `<div class="draft"><p>${esc(c.draft)}</p></div>` : ''}
 <footer><div class="in"><div class="fg"><div><div class="plate"><img src="${up}assets/logo.webp" width="820" height="242" alt="RESTAMUDA" loading="lazy"></div><p>${esc(c.tagline)}</p></div>
 <ul>${pages.map((x, n) => `<li><a href="${x}.html">${esc(c.nav[n])}</a></li>`).join('')}</ul>
 <div class="c"><a href="mailto:${cfg.email}">${cfg.email}</a><br><a href="${waLink}">WhatsApp${wa ? ` <bdi dir="ltr">+${wa}</bdi>` : ''}</a><p>${esc(cfg.address || c.city)}</p></div></div>
-<p class="legal">© ${new Date().getFullYear()} RESTAMUDA SARL AU</p></div></footer>
+<p class="legal">© ${new Date().getFullYear()} RESTAMUDA SARL AU. ${esc(c.home.photo)}</p></div></footer>
 ${p === 'contact' ? '' : `<a class="float" href="${waLink}" aria-label="${esc(c.wa)}">${waIcon}</a>`}
 <script src="${up}assets/site.js" defer></script>
 </body>
@@ -89,7 +89,7 @@ ${p === 'contact' ? '' : `<a class="float" href="${waLink}" aria-label="${esc(c.
 const dist = here('dist/');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(new URL('assets/', dist), { recursive: true });
-cpSync(here('assets/'), new URL('assets/', dist), { recursive: true, filter: (s) => !s.includes('logo-original') });
+cpSync(here('assets/'), new URL('assets/', dist), { recursive: true, filter: (s) => !/logo-original|FOTOS/.test(s) });
 for (const f of ['style.css', 'site.js']) cpSync(here('src/' + f), new URL('assets/' + f, dist));
 for (const l of langs) {
   const dir = l === 'fr' ? dist : new URL(l + '/', dist);

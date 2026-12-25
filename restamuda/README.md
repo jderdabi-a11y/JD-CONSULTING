@@ -12,7 +12,8 @@ Abre `dist/index.html` en el navegador para verla.
 
 - `config.json`: número de WhatsApp, email, dirección y horario.
 - `src/content.mjs`: todos los textos, por idioma.
-- `src/style.css` y `src/art.mjs`: colores, diseño e ilustraciones.
+- `src/style.css`: colores y diseño.
+- `assets/`: logo y fotos. Son fotos de banco (ver `assets/FOTOS.md`); para usar las tuyas, guárdalas con el mismo nombre.
 
 ## Antes de publicar
 
