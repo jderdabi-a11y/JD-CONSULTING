@@ -1,6 +1,6 @@
 # Web de RESTAMUDA
 
-Web estática en francés (principal), español, árabe e inglés. No necesita instalar dependencias, solo Node.js.
+Web estática en francés (principal), español e inglés. No necesita instalar dependencias, solo Node.js.
 
 ```
 node build.mjs     # genera la web en dist/

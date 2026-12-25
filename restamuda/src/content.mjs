@@ -1,11 +1,11 @@
 // Textos de la web. Cada idioma tiene exactamente las mismas claves.
 // No añadir ONSSA, HACCP ni ISO hasta que estén concedidos o en vigor.
 export const pages = ['index', 'restauration-collective', 'traiteur', 'qualite', 'contact'];
-export const langs = ['fr', 'es', 'ar', 'en'];
+export const langs = ['fr', 'es', 'en'];
 
 export const t = {
 fr: {
-  name: 'Français', locale: 'fr_MA', city: 'Tétouan, Maroc',
+  name: 'Français', locale: 'fr_MA', city: 'Martil, Maroc',
   nav: ['Accueil', 'Restauration collective', 'Traiteur', 'Qualité et hygiène', 'Contact'],
   skip: 'Aller au contenu', menu: 'Menu', langLabel: 'Langue', quote: 'Demander un devis', wa: 'Écrire sur WhatsApp', more: 'Découvrir',
   tagline: 'Restauration collective et traiteur à Tétouan', area: "Tétouan, Martil, M'diq, Fnideq",
@@ -56,7 +56,7 @@ fr: {
   }
 },
 es: {
-  name: 'Español', locale: 'es_ES', city: 'Tetuán, Marruecos',
+  name: 'Español', locale: 'es_ES', city: 'Martil, Marruecos',
   nav: ['Inicio', 'Restauración colectiva', 'Catering', 'Calidad e higiene', 'Contacto'],
   skip: 'Ir al contenido', menu: 'Menú', langLabel: 'Idioma', quote: 'Pedir presupuesto', wa: 'Escribir por WhatsApp', more: 'Descubrir',
   tagline: 'Restauración colectiva y catering en Tetuán', area: 'Tetuán, Martil, Rincón (M’diq), Castillejos (Fnideq)',
@@ -106,59 +106,8 @@ es: {
     hello: 'Hola, RESTAMUDA. Quisiera un presupuesto.', direct: 'Contacto directo', zone: 'Zona de servicio', email: 'Correo', addr: 'Dirección', hours: 'Horario'
   }
 },
-ar: {
-  name: 'العربية', locale: 'ar_MA', city: 'تطوان، المغرب',
-  nav: ['الرئيسية', 'الإطعام الجماعي', 'تموين الحفلات', 'الجودة والنظافة', 'اتصل بنا'],
-  skip: 'انتقل إلى المحتوى', menu: 'القائمة', langLabel: 'اللغة', quote: 'اطلب عرض سعر', wa: 'راسلنا على واتساب', more: 'اكتشف المزيد',
-  tagline: 'الإطعام الجماعي وتموين الحفلات بتطوان', area: 'تطوان، مرتيل، المضيق، الفنيدق',
-  draft: 'نسخة عمل: لم يُضَف رقم واتساب بعد.', soon: 'سيُضاف الرقم قريبًا',
-  home: {
-    desc: 'تُعدّ RESTAMUDA وجبات المدارس والشركات والمصحات والإدارات، وتموّن حفلاتكم في تطوان ومرتيل والمضيق والفنيدق.',
-    h1: 'الإطعام الجماعي وتموين الحفلات في خدمة تطوان وجهتها',
-    lead: 'تُعدّ RESTAMUDA وجبات المؤسسات وموائد مناسباتكم، من تطوان إلى الفنيدق.',
-    doors: [['لمؤسستكم', 'مدرسة أو شركة أو مصحة أو إدارة: وجبات منتظمة تراعي من سيتناولها.'], ['لمناسبتكم', 'عرس أو ندوة أو إفطار أو مأدبة عائلية: بوفيه أو أطباق على قدر ضيوفكم.']],
-    eventH: 'تموين حفلاتكم ومناسباتكم', eventP: 'من الندوة إلى العرس، خدمة تناسب المكان والتوقيت وعدد الضيوف.', all: 'تفاصيل الخدمة', photo: 'الصور للتوضيح فقط.',
-    whoH: 'حلول لكل مؤسسة',
-    whoP: 'التلميذ والعامل الليلي والمريض لا يأكلون في الوقت نفسه ولا الطعام نفسه. من هنا نبدأ.',
-    localH: 'منتجات طازجة نشتريها من منطقتنا',
-    localP: 'نطبخ في مطبخنا الخاص، بمنتجات طازجة من موردين محليين.',
-    localA: 'طريقة عملنا',
-    stepsH: 'من رسالتكم إلى أول خدمة',
-    ctaH: 'لندرس حاجتكم معًا', ctaP: 'نوع الخدمة والتاريخ وعدد الأشخاص: هذا يكفي للبداية.'
-  },
-  steps: [['تصفون حاجتكم', 'المكان وعدد الأشخاص والتاريخ أو وتيرة الوجبات.'], ['نتحدث معًا', 'المواعيد والحساسيات والميزانية: نضبط التفاصيل معكم.'], ['تتوصلون بعرض السعر', 'اقتراح مكتوب يناسب ما طلبتموه.'], ['نطبخ', 'تُحضَّر الوجبات في مطبخنا ثم تُقدَّم أو تُسلَّم.']],
-  coll: {
-    desc: 'وجبات للمدارس ودور الحضانة والشركات والمصانع والمصحات ودور الإقامة والإدارات بتطوان ونواحيها.',
-    h1: 'وجبات منتظمة لمؤسستكم', lead: 'أنتم تهتمون بتلاميذكم أو فرقكم أو مرضاكم، ونحن نهتم بالمطبخ.',
-    h2: 'جواب ملائم لقطاعكم',
-    items: [['المدارس ودور الحضانة', 'وجبات تناسب سن الأطفال وإيقاع اليوم الدراسي.'], ['الشركات والمصانع', 'غداء الفرق، حتى خارج أوقات العمل المكتبية.'], ['المصحات ودور الإقامة', 'قوائم ملائمة وحميات خاصة نحددها مع طاقمكم.'], ['الإدارات', 'مخاطَب واحد لاستشاراتكم وحاجاتكم من الوجبات.']],
-    askH: 'ما سنسألكم عنه', ask: ['عدد الوجبات في اليوم', 'أيام الخدمة وساعاتها', 'المكان والمساحة المتوفرة', 'الحميات والحساسيات الواجب مراعاتها']
-  },
-  trait: {
-    desc: 'تموين الحفلات بتطوان: أعراس ومناسبات عائلية وفعاليات الشركات والإفطار وأطباق إلى المنزل.',
-    h1: 'خدمة تموين لحفلاتكم ومناسباتكم', lead: 'من طبق للبيت إلى بوفيه عرس، نُعدّ المائدة لتبقوا مع ضيوفكم.',
-    h2: 'مناسباتكم',
-    items: [['الأعراس والحفلات العائلية', 'أعراس وخطوبات وعقائق وأعياد ميلاد.'], ['مناسبات الشركات', 'ندوات واستراحات قهوة وحفلات استقبال وافتتاح.'], ['رمضان والأعياد الدينية', 'إفطار وعيد ولقاءات عائلية حول مائدة كبيرة.'], ['أطباق إلى المنزل', 'أطباق جاهزة للمشاركة، نوصلها إلى بيتكم.']],
-    askH: 'لإعداد عرض السعر', ask: ['التاريخ والمكان', 'عدد الضيوف', 'نوع الخدمة المطلوبة', 'الحساسيات الواجب ذكرها']
-  },
-  qual: {
-    desc: 'مطبخ خاص ومنتجات طازجة محلية ومراعاة الحميات والحساسيات لدى RESTAMUDA.',
-    h1: 'جودة منتجاتنا ومصدرها', lead: 'ما يهمنا: أن نعرف مصدر المنتجات ومكان طبخها.',
-    h2: 'ما يمكنكم الاعتماد عليه',
-    items: [['مطبخنا الخاص', 'تُحضَّر الوجبات عندنا.'], ['منتجات طازجة ومحلية', 'نشتري من موردي المنطقة حسب الموسم.'], ['الحميات والحساسيات', 'اذكروها في طلبكم: هي جزء من عرض السعر وليست تفصيلًا في آخر لحظة.']],
-    askH: 'لديكم سؤال عن النظافة؟', askP: 'التحضير والحفظ والنقل: اسألونا قبل أي التزام.'
-  },
-  cont: {
-    desc: 'اطلبوا عرض سعر من RESTAMUDA عبر واتساب أو البريد الإلكتروني.',
-    h1: 'طلب عرض سعر', lead: 'املؤوا هذه الخانات وسيُفتح واتساب ورسالتكم مكتوبة.',
-    kind: 'طلبكم يخص', kinds: ['مؤسسة', 'مناسبة'],
-    service: 'نوع الخدمة', date: 'التاريخ أو موعد البداية', people: 'عدد الأشخاص', place: 'المكان', person: 'الاسم', note: 'تفاصيل (المواعيد، الحساسيات، الميزانية)',
-    choose: 'اختر', send: 'المتابعة على واتساب', mail: 'أفضل الإرسال بالبريد الإلكتروني', privacy: 'هذا الموقع لا يحفظ أي شيء: رسالتكم تُرسل مباشرة من واتساب أو من بريدكم.',
-    hello: 'السلام عليكم RESTAMUDA، أرغب في عرض سعر.', direct: 'للتواصل المباشر', zone: 'منطقة الخدمة', email: 'البريد الإلكتروني', addr: 'العنوان', hours: 'أوقات العمل'
-  }
-},
 en: {
-  name: 'English', locale: 'en_GB', city: 'Tetouan, Morocco',
+  name: 'English', locale: 'en_GB', city: 'Martil, Morocco',
   nav: ['Home', 'Contract catering', 'Event catering', 'Quality and hygiene', 'Contact'],
   skip: 'Skip to content', menu: 'Menu', langLabel: 'Language', quote: 'Request a quote', wa: 'Message us on WhatsApp', more: 'Find out more',
   tagline: 'Contract and event catering in Tetouan', area: "Tetouan, Martil, M'diq, Fnideq",

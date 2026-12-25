@@ -35,7 +35,7 @@ function page(l, p) {
     qualite: () => head('prep') + split('market', d.h2, '', d.items) + ask(`<p>${esc(d.askP)}</p>`, `<div class="btns"><a class="btn" href="${waLink}">${esc(c.wa)}</a><a class="btn line" href="mailto:${cfg.email}">${cfg.email}</a></div>`) + cta,
     contact: () => {
       const f = (id, label, input, cls = '') => `<div class="${cls}"><label for="${id}">${esc(label)}</label>${input.replace('>', ` id="${id}" name="${id}" data-label="${esc(label)}">`)}</div>`;
-      const dl = [['WhatsApp', wa ? `<a href="${waLink}"><bdi dir="ltr">+${wa}</bdi></a>` : esc(c.soon)], [c.cont.email, `<a href="mailto:${cfg.email}">${cfg.email}</a>`], [c.cont.addr, esc(cfg.address || c.city)], ...(cfg.hours ? [[c.cont.hours, esc(cfg.hours)]] : []), [c.cont.zone, esc(c.area)]];
+      const dl = [['WhatsApp', wa ? `<a href="${waLink}">${esc(cfg.whatsapp)}</a>` : esc(c.soon)], [c.cont.email, `<a href="mailto:${cfg.email}">${cfg.email}</a>`], [c.cont.addr, esc(cfg.address || c.city)], ...(cfg.hours ? [[c.cont.hours, esc(cfg.hours)]] : []), [c.cont.zone, esc(c.area)]];
       return `<div class="in contact"><div><h1>${esc(d.h1)}</h1><p class="intro">${esc(d.lead)}</p>
 <form class="form" id="quote" data-wa="${wa}" data-mail="${cfg.email}" data-hello="${esc(d.hello)}" data-services="${esc(JSON.stringify([c.coll.items.map((x) => x[0]), c.trait.items.map((x) => x[0])]))}">
 <fieldset class="w"><legend>${esc(d.kind)}</legend><div class="seg">${d.kinds.map((k, n) => `<label><input type="radio" name="kind" value="${n}"${n ? '' : ' checked'}><span>${esc(k)}</span></label>`).join('')}</div></fieldset>
@@ -48,9 +48,9 @@ ${f('note', d.note, '<textarea></textarea>', 'w')}
     }
   }[p]();
 
-  const ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'RESTAMUDA', url: cfg.site, logo: `${cfg.site}/assets/og.png`, email: cfg.email, ...(wa && { telephone: '+' + wa }), address: { '@type': 'PostalAddress', addressLocality: 'Tétouan', addressCountry: 'MA', ...(cfg.address && { streetAddress: cfg.address }) }, areaServed: ['Tétouan', 'Martil', "M'diq", 'Fnideq'] };
+  const ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'RESTAMUDA', url: cfg.site, logo: `${cfg.site}/assets/og.png`, email: cfg.email, ...(wa && { telephone: '+' + wa }), address: { '@type': 'PostalAddress', addressLocality: 'Martil', addressCountry: 'MA', ...(cfg.address && { streetAddress: cfg.address }) }, areaServed: ['Tétouan', 'Martil', "M'diq", 'Fnideq'] };
   return `<!DOCTYPE html>
-<html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}">
+<html lang="${l}">
 <head>
 <meta charset="utf-8">
 <title>${esc(title)}</title>
@@ -77,7 +77,7 @@ ${draft ? `<div class="draft"><p>${esc(c.draft)}</p></div>` : ''}
 <main id="main">${main}</main>
 <footer><div class="in"><div class="fg"><div><div class="plate"><img src="${up}assets/logo.webp" width="820" height="242" alt="RESTAMUDA" loading="lazy"></div><p>${esc(c.tagline)}</p></div>
 <ul>${pages.map((x, n) => `<li><a href="${x}.html">${esc(c.nav[n])}</a></li>`).join('')}</ul>
-<div class="c"><a href="mailto:${cfg.email}">${cfg.email}</a><br><a href="${waLink}">WhatsApp${wa ? ` <bdi dir="ltr">+${wa}</bdi>` : ''}</a><p>${esc(cfg.address || c.city)}</p></div></div>
+<div class="c"><a href="mailto:${cfg.email}">${cfg.email}</a><br><a href="${waLink}">WhatsApp${wa ? ` ${esc(cfg.whatsapp)}` : ''}</a><p>${esc(cfg.address || c.city)}</p></div></div>
 <p class="legal">© ${new Date().getFullYear()} RESTAMUDA SARL AU. ${esc(c.home.photo)}</p></div></footer>
 ${p === 'contact' ? '' : `<a class="float" href="${waLink}" aria-label="${esc(c.wa)}">${waIcon}</a>`}
 <script src="${up}assets/site.js" defer></script>
