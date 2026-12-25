@@ -18,7 +18,7 @@ export const city = (() => {
       x += ww - 1;
     }
   }
-  const minaret = `<g transform="translate(392 168)"><path d="M0 24h42v200H0Z" fill="${W}"/><path d="M-4 18h50v10H-4ZM10-8h22v26H10Z" fill="#f6eee0"/><path d="M8-8 21-28 34-8Z" fill="${G}"/><path d="M21-28v-14" stroke="${O}" stroke-width="4"/><path d="M8 40h26v26H8ZM8 78h26v26H8Z" fill="${G}"/><path d="M14 62V52a7 7 0 0 1 14 0v10ZM14 100V90a7 7 0 0 1 14 0v10Z" fill="${W}"/></g>`;
+  const minaret = `<g transform="translate(356 204)"><path d="M0 24h42v200H0Z" fill="${W}"/><path d="M-4 18h50v10H-4ZM10-8h22v26H10Z" fill="#f6eee0"/><path d="M8-8 21-28 34-8Z" fill="${G}"/><path d="M21-28v-14" stroke="${O}" stroke-width="4"/><path d="M8 40h26v26H8ZM8 78h26v26H8Z" fill="${G}"/><path d="M14 62V52a7 7 0 0 1 14 0v10ZM14 100V90a7 7 0 0 1 14 0v10Z" fill="${W}"/></g>`;
   return wrap('-50 50 740 500', `<defs><clipPath id="dome"><path d="M70 440A270 300 0 0 1 610 440Z"/></clipPath></defs>
   <g clip-path="url(#dome)"><path d="M0 0h680v460H0Z" fill="${C}"/><circle cx="215" cy="262" r="50" fill="${O}"/>
   <path d="M0 330 120 240 190 292 300 178 392 262 470 200 680 350V460H0Z" fill="${L}"/><path d="M0 380 150 300 260 350 420 280 560 332 680 300V460H0Z" fill="${G}"/>${minaret}${houses}</g>
@@ -42,7 +42,7 @@ ${Array.from({ length: 46 }, (_, i) => { const a = i * 2.4, r = 13 * Math.sqrt(i
 export const feast = (() => {
   const row = (y, x0, n, gap, r) => Array.from({ length: n }, (_, i) => { const x = x0 + i * gap; return i % 2 ? `<path d="M${x - r} ${y}a${r} ${r * 1.1} 0 0 1 ${2 * r} 0Z" fill="#f3b968"/><circle cx="${x}" cy="${y - r * 1.05}" r="4" fill="#c8452b"/>` : `<path d="M${x - r} ${y} ${x} ${y - r * 1.5} ${x + r} ${y}Z" fill="#fff3dc"/><circle cx="${x}" cy="${y - r * 0.55}" r="4" fill="${G}"/>`; }).join('');
   const glass = (x) => `<g transform="translate(${x} 330)"><path d="M0 0h52l-7 80H7Z" fill="#fff" opacity=".9"/><path d="M3 24h46l-5 50H8Z" fill="#c98a1d"/><path d="M2 14h48" stroke="${N}" stroke-width="5"/>${leaf(28, 24, 12, 0.3)}${leaf(24, 24, -20, 0.26)}</g>`;
-  return wrap('0 0 680 480', `<path d="M-900 408h2480v72H-900Z" fill="${W}"/><path d="M-900 408h2480v12H-900Z" fill="#f7d3ad"/>
+  return wrap('0 0 680 480', `<path d="M-900 408h2480v72H-900Z" fill="${C}"/><path d="M-900 408h2480v12H-900Z" fill="${W}"/>
   <g fill="${N}"><path d="M222 96h12v312h-12Z"/><path d="M174 408a54 20 0 0 1 108 0Z"/><circle cx="228" cy="86" r="14"/></g>
   <path d="M148 176h160l-14 14H162ZM108 270h240l-16 15H124ZM64 364h328l-18 16H82Z" fill="${W}"/>
   ${row(176, 176, 4, 35, 16)}${row(270, 138, 6, 36, 17)}${row(364, 98, 8, 37, 18)}

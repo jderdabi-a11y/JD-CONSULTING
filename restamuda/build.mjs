@@ -27,7 +27,7 @@ function page(l, p) {
   const main = {
     index: () => hero(city, 'home', `<div class="btns"><a class="btn" href="contact.html">${esc(c.quote)}</a><a class="btn line" href="${waLink}">${esc(c.wa)}</a></div>`)
       + `<div class="in"><div class="doors">${d.doors.map(([h, x], n) => `<a class="door" href="${pages[n + 1]}.html"><div class="pic">${n ? feast : tray}</div><div class="txt"><h2>${esc(h)}</h2><p>${esc(x)}</p><span class="go">${esc(c.nav[n + 1])}</span></div></a>`).join('')}</div></div>`
-      + `<section class="s"><div class="in two"><div><h2>${esc(d.whoH)}</h2><p>${esc(d.whoP)}</p></div>${rows([...c.coll.items.slice(0, 3), ...c.trait.items.slice(0, 2)])}</div></section>`
+      + `<section class="s"><div class="in"><div class="mid"><h2>${esc(d.whoH)}</h2><p>${esc(d.whoP)}</p></div><ul class="six">${[...c.coll.items.slice(0, 3), ...c.trait.items.slice(0, 3)].map(([h, x], n) => `<li><a href="${pages[n < 3 ? 1 : 2]}.html"><h3>${esc(h)}</h3><p>${esc(x)}</p></a></li>`).join('')}</ul></div></section>`
       + `<section class="local"><div class="in"><div class="t"><h2>${esc(d.localH)}</h2><p>${esc(d.localP)}</p><div class="btns"><a class="btn line" href="qualite.html">${esc(d.localA)}</a></div></div><div class="art">${crate}</div></div></section>`
       + steps + cta,
     'restauration-collective': () => hero(tray, 'page', one()) + list() + askList() + steps + cta,
